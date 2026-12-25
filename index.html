@@ -1,0 +1,343 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALFAHIR Mobilya | الفخر للموبيليا</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Tajawal (Arabic), Playfair Display & Montserrat (Latin/Turkish) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0d0d0d',
+            charcoal: '#141414',
+            surface: '#1c1c1c',
+            gold: {
+              DEFAULT: '#c9a96e',
+              light: '#e2c994',
+              dark: '#9e7f47',
+            },
+            ivory: '#f5f0e8',
+            muted: '#a39c90',
+          },
+          fontFamily: {
+            arabic: ['Tajawal', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Montserrat', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base typography & colors */
+    body {
+      background-color: #0d0d0d;
+      color: #f5f0e8;
+      overflow-x: hidden;
+    }
+
+    html[lang="ar"] body {
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    html[lang="tr"] body {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Gold gradient text effect */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #e2c994 0%, #c9a96e 50%, #9e7f47 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Glassmorphism surface */
+    .glass-card {
+      background: rgba(20, 20, 20, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(201, 169, 110, 0.18);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0d0d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2f281c;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c9a96e;
+    }
+
+    /* Smooth modal & card animations */
+    .modal-enter {
+      animation: modalFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .card-fade {
+      animation: cardFadeIn 0.35s ease-out forwards;
+    }
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Active color swatch ring */
+    .swatch-active {
+      box-shadow: 0 0 0 2px #141414, 0 0 0 4px #c9a96e;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-ivory">
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-obsidian/85 backdrop-blur-md border-b border-gold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Logo Image with SVG Fallback -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-full border border-gold/40 bg-charcoal overflow-hidden flex items-center justify-center shrink-0 group-hover:border-gold transition-colors">
+          <img
+            src="watermarked_img_6886705013008638513.jpg"
+            alt="ALFAHIR Mobilya Logo"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden w-full h-full items-center justify-center p-2">
+            <svg viewBox="0 0 64 64" fill="none" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 22L24 12L32 20L40 12L46 22H18Z" stroke="#c9a96e" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M14 28L18 46H46L50 28" stroke="#c9a96e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M26 28V41M26 28H35M26 34H33" stroke="#e2c994" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M22 46L19 54M42 46L45 54" stroke="#c9a96e" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="font-serif text-lg sm:text-xl tracking-widest text-ivory font-semibold">ALFAHIR</span>
+          <span class="text-[11px] tracking-[0.2em] text-gold uppercase">الفخر • Mobilya</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ivory/85">
+        <a href="#home" class="hover:text-gold transition-colors" data-i18n="nav_home">الرئيسية</a>
+        <a href="#collections" class="hover:text-gold transition-colors" data-i18n="nav_products">المنتجات</a>
+        <a href="#identity" class="hover:text-gold transition-colors" data-i18n="nav_identity">الهوية</a>
+        <a href="#contact" class="hover:text-gold transition-colors" data-i18n="nav_contact">تواصل معنا</a>
+      </nav>
+
+      <!-- Language Switcher & Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <button id="langToggle" type="button" class="px-3.5 py-1.5 rounded-full border border-gold/45 bg-charcoal/90 text-xs font-semibold tracking-wider text-gold hover:bg-gold hover:text-obsidian transition-all cursor-pointer flex items-center gap-2">
+          <span id="langLabel">TR</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+          </svg>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg border border-gold/30 text-ivory hover:text-gold transition-colors cursor-pointer" aria-label="Menu">
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-charcoal/95 backdrop-blur-lg border-t border-gold/15 px-6 py-5 space-y-3 text-sm">
+      <a href="#home" class="block py-2 text-ivory/90 hover:text-gold transition-colors mobile-link" data-i18n="nav_home">الرئيسية</a>
+      <a href="#collections" class="block py-2 text-ivory/90 hover:text-gold transition-colors mobile-link" data-i18n="nav_products">المنتجات</a>
+      <a href="#identity" class="block py-2 text-ivory/90 hover:text-gold transition-colors mobile-link" data-i18n="nav_identity">الهوية</a>
+      <a href="#contact" class="block py-2 text-ivory/90 hover:text-gold transition-colors mobile-link" data-i18n="nav_contact">تواصل معنا</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+    <!-- Hero Background Image: Laliya Kitchen -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="watermarked_img_600043956116249558.jpg"
+        alt="Laliya Kitchen by ALFAHIR Mobilya"
+        class="w-full h-full object-cover object-center scale-105"
+        onerror="this.style.display='none';"
+      />
+      <!-- Sleek dark gradient overlay -->
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/85 via-obsidian/70 to-obsidian"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#0d0d0d_88%)]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center py-20">
+      <p class="text-xs sm:text-sm tracking-[0.35em] text-gold uppercase mb-4 font-sans font-medium">FINE CRAFTSMANSHIP</p>
+
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-4">
+        <span class="font-serif text-ivory block drop-shadow-lg">ALFAHIR Mobilya</span>
+        <span class="text-2xl sm:text-4xl text-gold-gradient font-bold mt-2 block" data-i18n="hero_brand_sub">الفخر للموبيليا</span>
+      </h1>
+
+      <div class="w-24 h-px bg-gradient-to-r from-transparent via-gold to-transparent mx-auto my-6"></div>
+
+      <p class="text-base sm:text-xl text-ivory/85 max-w-2xl mx-auto leading-relaxed mb-10 drop-shadow" data-i18n="hero_tagline">
+        تصاميم أثاث تركي عصري تجمع بين البساطة الراقية والحرفية المتقنة — تفصيل خاص حسب المقاسات والألوان التي تناسب مساحتك.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#collections" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gold text-obsidian font-bold text-sm hover:bg-gold-light transition-all shadow-xl shadow-gold/20" data-i18n="hero_cta_primary">
+          تصفح الموديلات
+        </a>
+        <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-gold/55 bg-obsidian/50 backdrop-blur-sm text-ivory font-medium text-sm hover:border-gold hover:text-gold transition-all" data-i18n="hero_cta_secondary">
+          اطلب تصميمك الخاص
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRODUCTS CATALOG ==================== -->
+  <section id="collections" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <p class="text-xs tracking-[0.25em] text-gold uppercase mb-2" data-i18n="cat_eyebrow">تشكيلتنا الحقيقية</p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-ivory mb-4" data-i18n="cat_title">المجموعات والمنتجات</h2>
+      <div class="w-16 h-px bg-gold mx-auto"></div>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12" id="filterTabs">
+      <button type="button" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-gold text-obsidian border border-gold cursor-pointer" data-i18n="filter_all">الكل</button>
+      <button type="button" data-filter="kitchen" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-charcoal text-ivory/85 border border-gold/25 hover:border-gold hover:text-gold cursor-pointer" data-i18n="filter_kitchen">مطابخ</button>
+      <button type="button" data-filter="tables" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-charcoal text-ivory/85 border border-gold/25 hover:border-gold hover:text-gold cursor-pointer" data-i18n="filter_tables">طاولات صالون</button>
+      <button type="button" data-filter="bedroom" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-charcoal text-ivory/85 border border-gold/25 hover:border-gold hover:text-gold cursor-pointer" data-i18n="filter_bedroom">غرف نوم</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="productsGrid">
+      <!-- Populated dynamically via JS -->
+    </div>
+  </section>
+
+  <!-- ==================== BRAND IDENTITY & WHY ALFAHIR ==================== -->
+  <section id="identity" class="py-24 bg-charcoal/60 border-y border-gold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <p class="text-xs tracking-[0.25em] text-gold uppercase mb-2" data-i18n="id_eyebrow">لماذا الفخر للموبيليا؟</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-ivory mb-4" data-i18n="id_title">هويتنا ورؤيتنا في التصميم</h2>
+        <div class="w-16 h-px bg-gold mx-auto"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Mission -->
+        <div class="glass-card rounded-2xl p-6 hover:border-gold/45 hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-gold/12 text-gold flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-ivory mb-2" data-i18n="id_mission_t">رسالتنا</h3>
+          <p class="text-sm text-muted leading-relaxed" data-i18n="id_mission_d">تقديم أثاث تركي عصري يجمع بين الجمال الهادئ وجودة التصنيع العالية التي تدوم لسنوات طويلة.</p>
+        </div>
+
+        <!-- Vision -->
+        <div class="glass-card rounded-2xl p-6 hover:border-gold/45 hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-gold/12 text-gold flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-ivory mb-2" data-i18n="id_vision_t">رؤيتنا</h3>
+          <p class="text-sm text-muted leading-relaxed" data-i18n="id_vision_d">أن نكون الخيار الأول لمن يبحث عن التميز والتصميم المخصص في عالم الموبيليا والمطابخ العصرية.</p>
+        </div>
+
+        <!-- Custom Sizes -->
+        <div class="glass-card rounded-2xl p-6 hover:border-gold/45 hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-gold/12 text-gold flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-ivory mb-2" data-i18n="id_size_t">حسب المقاسات</h3>
+          <p class="text-sm text-muted leading-relaxed" data-i18n="id_size_d">يتم تفصيل وتوزيع كل قطعة بدقة متناهية لتتناسب مع أبعاد ومساحة منزلك بالكامل.</p>
+        </div>
+
+        <!-- Custom Colors -->
+        <div class="glass-card rounded-2xl p-6 hover:border-gold/45 hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-gold/12 text-gold flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-ivory mb-2" data-i18n="id_color_t">الألوان والخامات</h3>
+          <p class="text-sm text-muted leading-relaxed" data-i18n="id_color_d">خيارات متعددة من الألوان المطفية، أخشاب الجوز والبلوط الطبيعي، والرخام الفاخر.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT / QUOTE REQUEST FORM ==================== -->
+  <section id="contact" class="py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <p class="text-xs tracking-[0.25em] text-gold uppercase mb-2" data-i18n="contact_eyebrow">ابدأ مشروعك معنا</p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-ivory mb-4" data-i18n="contact_title">اطلب تصميمك أو عرض سعر</h2>
+      <p class="text-sm text-muted max-w-xl mx-auto" data-i18n="contact_subtitle">أرسل لنا تفاصيلك وسنتواصل معك لتحديد المقاسات والألوان المناسبة لمنزلك.</p>
+    </div>
+
+    <div class="glass-card rounded-3xl p-6 sm:p-10">
+      <form id="inquiryForm" class="space-y-6" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label for="inputName" class="block text-xs text-gold mb-2 font-semibold" data-i18n="form_name">الاسم الكامل *</label>
+            <input id="inputName" type="text" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-gold/25 text-ivory text-sm focus:outline-none focus:border-gold transition-colors" data-placeholder-ar="أدخل اسمك الكامل" data-placeholder-tr="Adınız ve soyadınız" placeholder="أدخل اسمك الكامل" />
+            <p id="errName" class="text-xs text-red-400 mt-1.5 hidden"></p>
+          </div>
+
+          <div>
+            <label for="inputPhone" class="block text-xs text-gold mb-2 font-semibold" data-i18n="form_phone">رقم الهاتف / واتساب *</label>
+            <input id="inputPhone" type="tel" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-gold/25 text-ivory text-sm focus:outline-none focus:border-gold transition-colors" placeholder="+90 5XX XXX XX XX" />
+            <p id="errPhone" class="text-xs text-red-400 mt-1.5 hidden"></p>
+          </div>
+        </div>
+
+        <div>
+          <label for="formProductSelect" class="block text-xs text-gold mb-2 font-semibold" data-i18n="form_product">المنتج المطلوب</label>
+          <select id="formProductSelect" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-gold/25 text-ivory text-sm focus:outline-none focus:border-gold transition-colors cursor-pointer">
+            <option value="مطبخ Laliya | Laliya Mutfak" data-i18n="opt_laliya">مطبخ Laliya (حفر U-Shape CNC)</option>
+            <option value="طقم طاولات Vela | Vela Sehpa" data-i18n="opt_vela">طقم طاولات الصالون Vela</option>
+            <option value="طقم طاولات Luma | Luma Sehpa" data-i18n="opt_luma">طقم طاولات الصالون Luma</option>
+            <option value="طقم طاولات Aura | Aura Sehpa" data-i18n="opt_aura">طقم طاولات الصالون Aura</option>
+            <option value="غرفة نوم مودرن | Modern Yatak Odası" data-i18n="opt_bedroom">غرفة نوم مودرن (تفصيل خاص)</option>
+            <option value="تصميم خاص | Özel Tasarım" data-i18n="opt_custom">تصميم خاص حسب الطلب</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="inputNotes" class="block text-xs text-gold mb-2 font-semibold" data-i18n="form_notes">المقاسات أو الألوان المفضلة / ملاحظات</label>
+          <textarea id="inputNotes" rows="3" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-gold/25 text-ivory text-sm focus:outline-none focus:border-gold transition-colors resize-none" data-placeholder-ar="مثال: اللون المرغوب أو مقاسات الغرفة..." data-placeholder-tr="Örn: İstenilen renk veya ölçüler..." placeholder="مثال: اللون المرغوب أو مقاسات الغرفة..."></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gold text-obsidian font-bold text-sm hover:bg-gold-light transition-all shadow-lg shadow-gold/15 cursor-pointer" data-i18n="form_submit">
+          إرسال الطلب
+        </button>
+      </form>
+
+      <!-- Animated Success Confirmation Card -->
+      <div id="formSuccessCard" class="hidden modal-enter t
